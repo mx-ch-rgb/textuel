@@ -457,3 +457,86 @@ final class MailEngineTests: XCTestCase {
         XCTAssertEqual(_v21, 1)
     }
 }
+
+final class ReputationListTests: XCTestCase {
+    private func sampleList(extra: [String] = []) -> Data {
+        let filler = (0..<1_200).map { "leurre\($0).exemple-phish.test" }
+        return (["# commentaire", "", "faux-banque.test", "x.hebergeur.test", "Majuscule.Test."] + extra + filler)
+            .joined(separator: "\n").data(using: .utf8)!
+    }
+
+    private func tempDir() throws -> URL {
+        let d = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at: d, withIntermediateDirectories: true)
+        return d
+    }
+
+    func testParseAndMatchHostAndParents() {
+        let set = ReputationList.parse(String(data: sampleList(), encoding: .utf8)!)
+        XCTAssertTrue(set.contains("majuscule.test"))
+        XCTAssertFalse(set.contains("# commentaire"))
+        XCTAssertTrue(ReputationList.matches("faux-banque.test", in: set))
+        XCTAssertTrue(ReputationList.matches("login.faux-banque.test", in: set), "sous-domaine d'un domaine signalé")
+        XCTAssertTrue(ReputationList.matches("x.hebergeur.test", in: set))
+        XCTAssertFalse(ReputationList.matches("hebergeur.test", in: set), "le parent d'une entrée n'est pas signalé")
+        XCTAssertFalse(ReputationList.matches("y.hebergeur.test", in: set))
+        XCTAssertFalse(ReputationList.matches("test", in: set), "jamais un TLD seul")
+    }
+
+    func testSharedPlatformEntriesAreIgnored() async throws {
+        let set = ReputationList.parse("bit.ly.\nsites.google.com\npiege.sites.google.com\n")
+        XCTAssertFalse(ReputationList.matches("bit.ly", in: set), "un raccourcisseur n'est pas jugé en bloc")
+        XCTAssertFalse(ReputationList.matches("sites.google.com", in: set))
+        XCTAssertTrue(ReputationList.matches("piege.sites.google.com", in: set), "une entrée précise reste signalée")
+        let list = ReputationList(directory: try tempDir(), fetch: { _ in self.sampleList(extra: ["bit.ly."]) })
+        let v = try await list.check(hosts: ["bit.ly"])
+        XCTAssertEqual(v.flagged, [])
+        XCTAssertEqual(v.shared, ["bit.ly"])
+    }
+
+    func testCheckDownloadsOnceThenComparesLocally() async throws {
+        let calls = Box(0)
+        let data = sampleList()
+        let list = ReputationList(directory: try tempDir(), fetch: { url in
+            XCTAssertEqual(url, ReputationList.sourceURL)
+            calls.value += 1
+            return data
+        })
+        let v = try await list.check(hosts: ["login.FAUX-BANQUE.test", "exemple.fr", "exemple.fr"])
+        XCTAssertEqual(v.flagged, ["login.faux-banque.test"])
+        XCTAssertEqual(v.checked, ["login.faux-banque.test", "exemple.fr"])
+        _ = try await list.check(hosts: ["exemple.fr"])
+        XCTAssertEqual(calls.value, 1, "liste fraîche : pas de second téléchargement")
+    }
+
+    func testRejectsTruncatedListAndKeepsPreviousCopy() async throws {
+        let dir = try tempDir()
+        let good = sampleList()
+        let clock = Box(Date(timeIntervalSince1970: 1_000_000))
+        let serveGood = Box(true)
+        let list = ReputationList(directory: dir, fetch: { _ in serveGood.value ? good : Data("404: Not Found".utf8) },
+                                  now: { clock.value })
+        try await list.update()
+        serveGood.value = false
+        do { try await list.update(); XCTFail("liste tronquée acceptée") } catch {}
+        // Copie locale périmée + échec du téléchargement : la copie existante sert quand même.
+        clock.value = clock.value.addingTimeInterval(3 * 24 * 3600)
+        let v = try await list.check(hosts: ["faux-banque.test"])
+        XCTAssertEqual(v.flagged, ["faux-banque.test"])
+    }
+
+    func testNoListAndNoNetworkThrows() async throws {
+        let list = ReputationList(directory: try tempDir(), fetch: { _ in throw TextuelError.connexionPerdue })
+        do { _ = try await list.check(hosts: ["exemple.fr"]); XCTFail() } catch {}
+    }
+}
+
+final class Box<T>: @unchecked Sendable {
+    private let lock = NSLock()
+    private var _value: T
+    init(_ v: T) { _value = v }
+    var value: T {
+        get { lock.lock(); defer { lock.unlock() }; return _value }
+        set { lock.lock(); _value = newValue; lock.unlock() }
+    }
+}

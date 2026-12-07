@@ -33,6 +33,7 @@ extension AppModel {
                 RemoteMessage(remoteID: "\(i + 1)", mailboxRemoteID: "INBOX", flags: MessageFlags(seen: i > 0), rawSource: Data(raw.utf8))
             }
             let model = AppModel(engine: engine)
+            model.reputation = ReputationList(directory: dir)
             model.offlineDemo = true
             model.demoSeed = (account.id, samples)
             return model

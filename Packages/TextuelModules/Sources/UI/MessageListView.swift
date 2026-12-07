@@ -61,7 +61,6 @@ struct MessageListView: View {
         case .mailbox(let a, let r): return model.mailboxes[a]?.first { $0.remoteID == r }?.name ?? "Messages"
         case .unread: return "Non lus"
         case .flagged: return "Favoris"
-        case .pgp: return "PGP détecté"
         case .withRejectedAttachments: return "Pièces jointes bloquées"
         default: return "Messages"
         }

@@ -39,8 +39,6 @@ struct SidebarView: View {
                     .tag(SidebarItem.unread)
                 Label { Text("Favoris") } icon: { Image(systemName: "flag").foregroundStyle(.secondary) }
                     .tag(SidebarItem.flagged)
-                Label { Text("PGP détecté") } icon: { Image(systemName: "signature").foregroundStyle(.secondary) }
-                    .tag(SidebarItem.pgp)
                 Label { Text("Pièces jointes bloquées") } icon: { Image(systemName: "paperclip.badge.ellipsis").foregroundStyle(.secondary) }
                     .tag(SidebarItem.withRejectedAttachments)
             }
@@ -68,11 +66,6 @@ struct SidebarView: View {
         .accessibilityIdentifier("sidebar")
         .safeAreaInset(edge: .bottom) {
             VStack(alignment: .leading, spacing: 8) {
-                HStack(spacing: 6) {
-                    TextCaret(height: 11)
-                    Text(model.settings.bunkerMode ? "Mode bunker actif" : "Texte brut uniquement")
-                        .font(.caption2.weight(.medium)).foregroundStyle(.secondary)
-                }
                 Button { model.showAddAccount = true } label: {
                     Label("Ajouter un compte", systemImage: "plus")
                         .frame(maxWidth: .infinity)

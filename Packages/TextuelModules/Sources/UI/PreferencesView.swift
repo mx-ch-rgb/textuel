@@ -1,5 +1,6 @@
 import SwiftUI
 import TextuelKit
+import MailCore
 
 /// Préférences : comptes, sécurité, apparence, pièces jointes, mode bunker, avancé.
 public struct PreferencesView: View {
@@ -82,10 +83,32 @@ private struct SecurityPane: View {
             Section("Liens") {
                 Stepper("Délai de résolution : \(Int(model.settings.linkResolutionTimeout)) s",
                         value: setting(model, \.linkResolutionTimeout), in: 2...15)
-                Toggle("Vérifier la réputation des liens", isOn: .constant(false))
-                    .disabled(true)
-                Text("Désactivé : aucun service de réputation n’est intégré. Textuel n’envoie jamais d’URL à un tiers par défaut.")
+                Toggle("Vérifier la réputation des liens", isOn: Binding(
+                    get: { model.settings.reputationCheckEnabled },
+                    set: { on in
+                        model.setSetting(\.reputationCheckEnabled, on)
+                        if on, model.reputationStatus == nil { Task { await model.updateReputationList() } }
+                    }))
+                    .accessibilityIdentifier("settings.reputation")
+                    .task { await model.loadReputationStatus() }
+                Text("Compare les domaines d’un lien à la liste publique \(ReputationList.sourceName) (hameçonnage), téléchargée sur votre Mac et mise à jour chaque jour. La comparaison est locale : aucune URL n’est envoyée à un tiers.")
                     .font(.caption).foregroundStyle(.secondary)
+                if model.settings.reputationCheckEnabled {
+                    HStack {
+                        if model.reputationUpdating {
+                            ProgressView().controlSize(.small)
+                            Text("Téléchargement de la liste…").font(.caption).foregroundStyle(.secondary)
+                        } else if let s = model.reputationStatus {
+                            Text("Liste du \(s.updatedAt.formatted(date: .abbreviated, time: .shortened)) · \(s.count.formatted()) domaines")
+                                .font(.caption).foregroundStyle(.secondary)
+                        } else {
+                            Text("Liste pas encore téléchargée.").font(.caption).foregroundStyle(.secondary)
+                        }
+                        Spacer()
+                        Button("Mettre à jour") { Task { await model.updateReputationList() } }
+                            .disabled(model.reputationUpdating)
+                    }
+                }
             }
             Section("Domaines bloqués") {
                 ForEach(model.settings.blockedDomains, id: \.self) { d in

@@ -36,8 +36,13 @@ paramètres de suivi et les avertissements.
 - **Copier** la destination nettoyée ou d'origine.
 - **Ouvrir** dans le navigateur, seulement après une confirmation qui affiche le domaine.
 - **Bloquer le domaine** : ajouté à la liste de blocage (réglages), sous-domaines compris.
-- **Vérifier la réputation** : désactivé par défaut. Aucun service tiers n'est intégré, le bouton
-  reste inactif tant qu'aucun service n'est configuré.
+- **Vérifier la réputation** : désactivé par défaut (Réglages › Sécurité). Une fois activé, Textuel
+  télécharge la liste publique Phishing.Database (licence MIT, domaines d'hameçonnage actifs) au plus
+  une fois par jour, puis compare **localement** le domaine du lien et de chaque redirection révélée.
+  Aucune URL ni aucun domaine consulté n'est envoyé : l'hébergeur de la liste (GitHub) voit seulement
+  l'adresse IP qui la télécharge. Les entrées qui désignent un service partagé entier (raccourcisseurs,
+  hébergeurs comme `bit.ly` ou `sites.google.com`) sont ignorées : pour ces liens, il faut résoudre les
+  redirections puis vérifier la destination. Une absence de la liste ne garantit pas qu'un site est sûr.
 
 ## Limites
 

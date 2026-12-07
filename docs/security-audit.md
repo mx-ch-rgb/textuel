@@ -48,7 +48,7 @@
   sont pas pris en charge.
 - **PGP reporté** : aucune vérification n'est simulée. Les messages signés ou chiffrés sont signalés
   comme tels.
-- **Service de réputation** : non intégré. Le bouton reste inactif.
+- **Réputation des liens** : optionnelle, désactivée par défaut. Comparaison locale avec une liste publique téléchargée (HTTPS, session éphémère sans cookie) ; aucune URL consultée n'est transmise.
 - Pas de restauration de fenêtre en mode bunker. Les données ne sont jamais indexées par Spotlight.
 
 ## Risques résiduels

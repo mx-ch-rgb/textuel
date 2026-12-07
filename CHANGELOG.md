@@ -2,6 +2,12 @@
 
 Format inspiré de « Keep a Changelog ». Versions sémantiques.
 
+## [1.0.7] — 2026-12-07
+
+- « Vérifier la réputation des liens » fonctionne (Réglages › Sécurité, désactivé par défaut) : Textuel télécharge la liste publique Phishing.Database (une fois par jour au plus) et compare localement le domaine du lien et de ses redirections. Aucune URL n'est envoyée à un tiers. Les services partagés (raccourcisseurs, hébergeurs) ne sont pas jugés en bloc : Textuel invite à révéler la destination finale.
+- Barre latérale : suppression de la mention « Texte brut uniquement », qui chevauchait la liste des dossiers.
+- Barre latérale : retrait du filtre « PGP détecté » tant que la vérification et le déchiffrement PGP ne sont pas disponibles. Le badge reste affiché sur les messages concernés.
+
 ## [1.0.6] — 2026-12-07
 
 - Gmail : le dossier « Tous les messages » (ainsi que « Important » et « Suivis ») n'est plus relevé en arrière-plan. Ces dossiers virtuels contiennent des copies de messages déjà présents ailleurs : ils dupliquaient le téléchargement et faisaient apparaître chaque message deux fois dans les filtres (Non lus, Favoris…) et la recherche. Ils restent consultables : leur relève se fait à l'ouverture.

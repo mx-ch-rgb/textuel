@@ -12,6 +12,8 @@ struct LinkRevealView: View {
     @State private var error: String?
     @State private var running = false
     @State private var task: Task<Void, Never>?
+    @State private var verdict: ReputationList.Verdict?
+    @State private var checking = false
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
@@ -31,12 +33,23 @@ struct LinkRevealView: View {
             }
 
             if let resolution { ResultView(model: model, resolution: resolution) }
+            if let verdict { ReputationResult(verdict: verdict) }
             if let error { Label(error, systemImage: "xmark.octagon").foregroundStyle(.red) }
 
             HStack {
                 Button("Fermer") { task?.cancel(); dismiss() }
                     .keyboardShortcut(.cancelAction)
                 Spacer()
+                if checking {
+                    ProgressView().controlSize(.small)
+                } else {
+                    Button("Vérifier la réputation") { checkReputation() }
+                        .disabled(!model.settings.reputationCheckEnabled || model.reputation == nil)
+                        .help(model.settings.reputationCheckEnabled
+                              ? "Compare localement les domaines du lien (et des redirections déjà révélées) à la liste \(ReputationList.sourceName). Aucune URL n’est envoyée."
+                              : "Activez « Vérifier la réputation des liens » dans Réglages › Sécurité.")
+                        .accessibilityIdentifier("reveal.reputation")
+                }
                 if running {
                     ProgressView().controlSize(.small)
                     Button("Annuler") { task?.cancel() }
@@ -55,6 +68,23 @@ struct LinkRevealView: View {
             Button("Annuler", role: .cancel) { model.linkToOpen = nil }
         } message: { req in
             Text("Domaine : \(req.host)\n\nURL complète :\n\(req.url)\n\nLe navigateur chargera la page et ses ressources. Textuel ne le fait jamais lui-même.")
+        }
+    }
+
+    /// Domaines à vérifier : le lien, puis chaque étape de redirection déjà révélée.
+    private func checkReputation() {
+        var urls = [link]
+        if let resolution {
+            urls += resolution.hops.flatMap { [$0.source, $0.target].compactMap { $0 } }
+            urls.append(resolution.finalURL)
+        }
+        let hosts = urls.compactMap { URL(string: $0)?.host?.lowercased() }
+        checking = true
+        error = nil
+        Task {
+            defer { checking = false }
+            do { verdict = try await model.checkReputation(hosts: hosts) }
+            catch { self.error = (error as? LocalizedError)?.errorDescription ?? error.localizedDescription }
         }
     }
 
@@ -127,9 +157,6 @@ private struct ResultView: View {
                     .disabled(blocked)
                 }
                 Spacer()
-                Button("Vérifier la réputation") {}
-                    .disabled(true)
-                    .help("Désactivé : aucun service de réputation n’est configuré. Textuel n’envoie jamais d’URL à un service tiers par défaut.")
                 Button("Ouvrir…") { model.requestOpen(resolution.finalURL) }
                     .help("Ouvrir dans le navigateur, après confirmation explicite")
             }
@@ -139,5 +166,36 @@ private struct ResultView: View {
     private func copy(_ s: String) {
         NSPasteboard.general.clearContents()
         NSPasteboard.general.setString(s, forType: .string)
+    }
+}
+
+/// Résultat de la vérification locale de réputation.
+private struct ReputationResult: View {
+    var verdict: ReputationList.Verdict
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            if !verdict.shared.isEmpty {
+                Label("\(verdict.shared.joined(separator: ", ")) : service partagé (raccourcisseur ou hébergeur). La liste ne peut pas le juger : résolvez les redirections, puis vérifiez à nouveau la destination.",
+                      systemImage: "info.circle")
+                    .foregroundStyle(Theme.ochre)
+            }
+            if verdict.flagged.isEmpty && verdict.checked.count == verdict.shared.count {
+                EmptyView()
+            } else if verdict.flagged.isEmpty {
+                Label("Aucun des \(verdict.checked.count) domaine(s) vérifié(s) ne figure dans la liste d’hameçonnage.", systemImage: "checkmark.shield")
+                    .foregroundStyle(Theme.accent)
+                Text("Cela ne garantit pas que le site soit sûr : une liste ne recense que les menaces déjà signalées.")
+                    .font(.caption).foregroundStyle(.secondary)
+            } else {
+                Label("Signalé comme hameçonnage : \(verdict.flagged.joined(separator: ", "))", systemImage: "exclamationmark.octagon")
+                    .foregroundStyle(Theme.clay).bold()
+                Text("N’ouvrez pas ce lien et ne saisissez aucun identifiant.")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
+            Text("Liste \(ReputationList.sourceName) du \(verdict.status.updatedAt.formatted(date: .abbreviated, time: .shortened)) · \(verdict.status.count.formatted()) domaines · comparaison locale")
+                .font(.caption2).foregroundStyle(.tertiary)
+        }
+        .accessibilityElement(children: .combine)
     }
 }

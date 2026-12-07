@@ -12,7 +12,6 @@ public enum SidebarItem: Hashable, Sendable {
     case mailbox(accountID: UUID, remoteID: String)
     case unread
     case flagged
-    case pgp
     case withRejectedAttachments
     case quarantine
     case outbox
@@ -69,6 +68,10 @@ public final class AppModel {
     /// Messages dont le « contrat de lecture » a été accepté pendant cette session.
     public var acceptedContracts: Set<String> = []
     public var linkToReveal: String?
+    /// Liste de réputation locale (nil en test ou si le répertoire de données est indisponible).
+    public var reputation: ReputationList?
+    public var reputationStatus: ReputationList.Status?
+    public var reputationUpdating = false
     public var linkToOpen: LinkOpenRequest?
     public var neutralizedSource: String?
     public var showAddAccount = false
@@ -100,6 +103,7 @@ public final class AppModel {
             let engine = MailEngine(database: db, quarantine: quarantine, secrets: secrets, factory: factory)
             let model = AppModel(engine: engine)
             model.settingsBox = settingsBox
+            model.reputation = try? ReputationList(directory: DataDirectory.url())
             return model
         } catch {
             let model = AppModel(engine: nil)
@@ -195,8 +199,6 @@ public final class AppModel {
                 messages = try await onDatabase(engine) { try $0.allMessages() }.filter { !$0.flags.seen }
             case .flagged:
                 messages = try await onDatabase(engine) { try $0.allMessages() }.filter { $0.flags.flagged }
-            case .pgp:
-                messages = try await onDatabase(engine) { try $0.allMessages() }.filter { $0.pgp != .none }
             case .withRejectedAttachments:
                 messages = try await onDatabase(engine) { try $0.allMessages() }.filter { !$0.report.attachments.isEmpty }
             case .quarantine:
@@ -431,6 +433,30 @@ public final class AppModel {
         linkToOpen = nil
         guard let url = URL(string: request.url), let scheme = url.scheme?.lowercased(), scheme == "https" || scheme == "http" else { return }
         NSWorkspace.shared.open(url)
+    }
+
+    // MARK: Réputation des liens (comparaison locale)
+
+    public func loadReputationStatus() async {
+        reputationStatus = await reputation?.currentStatus()
+    }
+
+    /// Télécharge la liste publique ; aucune URL consultée n'est transmise.
+    public func updateReputationList() async {
+        guard let reputation, !reputationUpdating else { return }
+        reputationUpdating = true
+        defer { reputationUpdating = false }
+        do {
+            reputationStatus = try await reputation.update()
+        } catch { report(error, context: "Liste de réputation") }
+    }
+
+    /// Vérifie localement des domaines. Nil si l'option est désactivée ou la liste indisponible.
+    public func checkReputation(hosts: [String]) async throws -> ReputationList.Verdict? {
+        guard settings.reputationCheckEnabled, let reputation else { return nil }
+        let verdict = try await reputation.check(hosts: hosts)
+        reputationStatus = verdict.status
+        return verdict
     }
 
     public func blockDomain(_ host: String) async {
