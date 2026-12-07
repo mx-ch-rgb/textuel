@@ -1,0 +1,104 @@
+# Projet Xcode généré par XcodeGen (`xcodegen generate`). Le .xcodeproj est aussi versionné.
+name: Textuel
+options:
+  bundleIdPrefix: app.textuel
+  deploymentTarget:
+    macOS: "14.0"
+  developmentLanguage: fr
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MACOSX_DEPLOYMENT_TARGET: "14.0"
+    ENABLE_HARDENED_RUNTIME: YES
+    CODE_SIGN_STYLE: Manual
+    # Signature locale (« Sign to Run Locally ») ; la version Release est signée
+    # Developer ID par scripts/build-dmg.sh.
+    CODE_SIGN_IDENTITY: "-"
+    DEVELOPMENT_TEAM: ""
+    DEAD_CODE_STRIPPING: YES
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+packages:
+  TextuelModules:
+    path: Packages/TextuelModules
+targets:
+  Textuel:
+    type: application
+    platform: macOS
+    sources:
+      - App
+    dependencies:
+      - package: TextuelModules
+        product: UI
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleName: Textuel
+        CFBundleDisplayName: Textuel
+        CFBundleDevelopmentRegion: fr
+        CFBundleLocalizations: [fr]
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSAccentColorName: AccentColor
+        LSApplicationCategoryType: public.app-category.productivity
+        LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
+        NSHumanReadableCopyright: "Textuel — le courrier qui ne contient que du texte."
+        NSSupportsAutomaticTermination: false
+        NSSupportsSuddenTermination: false
+    entitlements:
+      path: App/Textuel.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.network.client: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.textuel.Textuel
+        PRODUCT_NAME: Textuel
+        MARKETING_VERSION: "1.0.6"
+        CURRENT_PROJECT_VERSION: "7"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        GENERATE_INFOPLIST_FILE: NO
+  TextuelUITests:
+    type: bundle.ui-testing
+    platform: macOS
+    sources:
+      - UITests
+    dependencies:
+      - target: Textuel
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.textuel.TextuelUITests
+        TEST_TARGET_NAME: Textuel
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  Textuel:
+    build:
+      targets:
+        Textuel: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+      gatherCoverageData: true
+      targets:
+        - package: TextuelModules/TextuelKitTests
+        - package: TextuelModules/CryptoTests
+        - package: TextuelModules/SanitizerTests
+        - package: TextuelModules/StorageTests
+        - package: TextuelModules/ProtocolAdaptersTests
+        - package: TextuelModules/MailCoreTests
+        - package: TextuelModules/UITests
+    archive:
+      config: Release
+  # Tests d'interface (XCUITest) : schéma séparé, car ils exigent l'autorisation
+  # « Accessibilité » pour l'agent de test et prennent le contrôle de l'écran.
+  TextuelUITests:
+    build:
+      targets:
+        Textuel: all
+        TextuelUITests: [test]
+    test:
+      config: Debug
+      targets:
+        - TextuelUITests

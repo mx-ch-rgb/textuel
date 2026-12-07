@@ -1,0 +1,24 @@
+# Compilation
+build/
+.build/
+.swiftpm/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+Packages/**/Package.resolved
+
+# Distribution (publiée via les releases GitHub)
+*.dmg
+*.ips
+
+# macOS
+.DS_Store
+
+# Secrets : jamais dans le dépôt (trousseau ou variables d'environnement)
+.env
+*.p8
+*.p12
+*.mobileprovision
+
+# Supports de communication (hors dépôt public)
+marketing/

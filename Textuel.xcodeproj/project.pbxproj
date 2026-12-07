@@ -1,0 +1,476 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0AEF2860A8ED0DBE64CDB4AB /* UI in Frameworks */ = {isa = PBXBuildFile; productRef = 3B3CF3AB181F0C2F98ECE886 /* UI */; };
+		5A922E07AA99CF7435134718 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = EE8C66D5051465C5D7790F0B /* PrivacyInfo.xcprivacy */; };
+		632D3369FFFC00BA7D1069ED /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1418BF0E3B11F5450C39588B /* Assets.xcassets */; };
+		B72E3743C403BCCA207E81CC /* TextuelUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66B01D8DD46BA53FB7C39C03 /* TextuelUITests.swift */; };
+		E5BF019EEA4C307379DA1613 /* TextuelApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C6B30137A578CF52193F5C8 /* TextuelApp.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		06F904A4B7A4AA511E4A9C22 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 44BE6BF6DEB725AABC665276 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E0FFAD137267828244F52622;
+			remoteInfo = Textuel;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		065DEC887896761D7B72C36D /* Textuel.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Textuel.entitlements; sourceTree = "<group>"; };
+		1418BF0E3B11F5450C39588B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		2A68F84470043E28E26B0A74 /* TextuelModules */ = {isa = PBXFileReference; lastKnownFileType = folder; name = TextuelModules; path = Packages/TextuelModules; sourceTree = SOURCE_ROOT; };
+		66B01D8DD46BA53FB7C39C03 /* TextuelUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextuelUITests.swift; sourceTree = "<group>"; };
+		783EC1E35F769C3D99CB413D /* Textuel.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Textuel.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		7F3CFE6570C6C571F83A704B /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		9C6B30137A578CF52193F5C8 /* TextuelApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextuelApp.swift; sourceTree = "<group>"; };
+		EE8C66D5051465C5D7790F0B /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		FEB7A1C892C08A3B07BDD8CD /* TextuelUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TextuelUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		890B55AB5DB29A3114EBA429 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0AEF2860A8ED0DBE64CDB4AB /* UI in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		1FE3DC9BBCB9850DE0E66884 = {
+			isa = PBXGroup;
+			children = (
+				CD13A8105A175594BD91347F /* App */,
+				6E93BB51BBBEF411F6B77537 /* Packages */,
+				C630FFA894F72A55B3459614 /* UITests */,
+				DB883D2FC57F03F1498659F1 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		6E93BB51BBBEF411F6B77537 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				2A68F84470043E28E26B0A74 /* TextuelModules */,
+			);
+			path = Packages;
+			sourceTree = "<group>";
+		};
+		C630FFA894F72A55B3459614 /* UITests */ = {
+			isa = PBXGroup;
+			children = (
+				66B01D8DD46BA53FB7C39C03 /* TextuelUITests.swift */,
+			);
+			path = UITests;
+			sourceTree = "<group>";
+		};
+		CD13A8105A175594BD91347F /* App */ = {
+			isa = PBXGroup;
+			children = (
+				1418BF0E3B11F5450C39588B /* Assets.xcassets */,
+				7F3CFE6570C6C571F83A704B /* Info.plist */,
+				EE8C66D5051465C5D7790F0B /* PrivacyInfo.xcprivacy */,
+				065DEC887896761D7B72C36D /* Textuel.entitlements */,
+				9C6B30137A578CF52193F5C8 /* TextuelApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		DB883D2FC57F03F1498659F1 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				783EC1E35F769C3D99CB413D /* Textuel.app */,
+				FEB7A1C892C08A3B07BDD8CD /* TextuelUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A1D1137C8337EBE90C25FA0B /* TextuelUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 239B25D8EF1678CA2C3427BE /* Build configuration list for PBXNativeTarget "TextuelUITests" */;
+			buildPhases = (
+				FA7F9AF853D2A8F6EC33FAA9 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B168A6D78F6B5110C19D5DCD /* PBXTargetDependency */,
+			);
+			name = TextuelUITests;
+			packageProductDependencies = (
+			);
+			productName = TextuelUITests;
+			productReference = FEB7A1C892C08A3B07BDD8CD /* TextuelUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		E0FFAD137267828244F52622 /* Textuel */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C3D76C4EBF78367E14036ACA /* Build configuration list for PBXNativeTarget "Textuel" */;
+			buildPhases = (
+				2155D76D4E7F0DC4BA2C1805 /* Sources */,
+				B1FDE2B3BD5AF578478A3FAD /* Resources */,
+				890B55AB5DB29A3114EBA429 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Textuel;
+			packageProductDependencies = (
+				3B3CF3AB181F0C2F98ECE886 /* UI */,
+			);
+			productName = Textuel;
+			productReference = 783EC1E35F769C3D99CB413D /* Textuel.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		44BE6BF6DEB725AABC665276 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					A1D1137C8337EBE90C25FA0B = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+						TestTargetID = E0FFAD137267828244F52622;
+					};
+					E0FFAD137267828244F52622 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+					};
+				};
+			};
+			buildConfigurationList = 45537F28C076DD04F452F3FF /* Build configuration list for PBXProject "Textuel" */;
+			developmentRegion = fr;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				fr,
+			);
+			mainGroup = 1FE3DC9BBCB9850DE0E66884;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				EF8935F7CE5F0BCC8AF71907 /* XCLocalSwiftPackageReference "Packages/TextuelModules" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = DB883D2FC57F03F1498659F1 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				E0FFAD137267828244F52622 /* Textuel */,
+				A1D1137C8337EBE90C25FA0B /* TextuelUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		B1FDE2B3BD5AF578478A3FAD /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				632D3369FFFC00BA7D1069ED /* Assets.xcassets in Resources */,
+				5A922E07AA99CF7435134718 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		2155D76D4E7F0DC4BA2C1805 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E5BF019EEA4C307379DA1613 /* TextuelApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FA7F9AF853D2A8F6EC33FAA9 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B72E3743C403BCCA207E81CC /* TextuelUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		B168A6D78F6B5110C19D5DCD /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E0FFAD137267828244F52622 /* Textuel */;
+			targetProxy = 06F904A4B7A4AA511E4A9C22 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		2C513CEE797175985B27C76F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.textuel.TextuelUITests;
+				SDKROOT = macosx;
+				TEST_TARGET_NAME = Textuel;
+			};
+			name = Debug;
+		};
+		7A953F913B3B8B0DD4DE12D3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		81ACF5651B14CE8C7C3142FB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = App/Textuel.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 7;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.6;
+				PRODUCT_BUNDLE_IDENTIFIER = app.textuel.Textuel;
+				PRODUCT_NAME = Textuel;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		941992ACD1A184BE6FB98290 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = App/Textuel.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 7;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.6;
+				PRODUCT_BUNDLE_IDENTIFIER = app.textuel.Textuel;
+				PRODUCT_NAME = Textuel;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		9C46895D98E9CDB7CB65D657 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		C1ADAC1F1514CB316CFDF5D6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.textuel.TextuelUITests;
+				SDKROOT = macosx;
+				TEST_TARGET_NAME = Textuel;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		239B25D8EF1678CA2C3427BE /* Build configuration list for PBXNativeTarget "TextuelUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2C513CEE797175985B27C76F /* Debug */,
+				C1ADAC1F1514CB316CFDF5D6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		45537F28C076DD04F452F3FF /* Build configuration list for PBXProject "Textuel" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9C46895D98E9CDB7CB65D657 /* Debug */,
+				7A953F913B3B8B0DD4DE12D3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		C3D76C4EBF78367E14036ACA /* Build configuration list for PBXNativeTarget "Textuel" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				941992ACD1A184BE6FB98290 /* Debug */,
+				81ACF5651B14CE8C7C3142FB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		EF8935F7CE5F0BCC8AF71907 /* XCLocalSwiftPackageReference "Packages/TextuelModules" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/TextuelModules;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		3B3CF3AB181F0C2F98ECE886 /* UI */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = UI;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 44BE6BF6DEB725AABC665276 /* Project object */;
+}
